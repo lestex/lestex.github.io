@@ -52,6 +52,22 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      // Runs before first paint so the page never flashes the wrong theme.
+      const systemLight = window.matchMedia("(prefers-color-scheme: light)");
+      const savedTheme = () => {
+        try {
+          return localStorage.getItem("theme");
+        } catch {
+          return null; // storage can be blocked
+        }
+      };
+      const applyTheme = (theme) => {
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#f6f8f9" : "#0a0f14";
+      };
+      applyTheme(savedTheme() ?? (systemLight.matches ? "light" : "dark"));
+    </script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -66,6 +82,7 @@
           <a href="#focus">focus</a>
           <a href="#projects">projects</a>
           <a href="#terminal">terminal</a>
+          <button type="button" class="theme-toggle" id="theme-toggle"></button>
         </nav>
       </div>
     </header>
@@ -236,6 +253,28 @@
       </div>
     </footer>
     <script>
+      const themeToggle = document.getElementById("theme-toggle");
+      const updateThemeToggle = () => {
+        const light = document.documentElement.dataset.theme === "light";
+        themeToggle.textContent = light ? "☾" : "☀";
+        themeToggle.ariaLabel = themeToggle.title = `Switch to ${light ? "dark" : "light"} mode`;
+      };
+      themeToggle.addEventListener("click", () => {
+        const theme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        applyTheme(theme);
+        try {
+          localStorage.setItem("theme", theme);
+        } catch {}
+        updateThemeToggle();
+      });
+      // Follow the system until the visitor picks a theme.
+      systemLight.addEventListener("change", (e) => {
+        if (savedTheme()) return;
+        applyTheme(e.matches ? "light" : "dark");
+        updateThemeToggle();
+      });
+      updateThemeToggle();
+
       const scrollProgress = document.getElementById("scroll-progress");
       const updateScrollProgress = () => {
         const max = document.documentElement.scrollHeight - window.innerHeight;

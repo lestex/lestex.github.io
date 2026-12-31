@@ -10,8 +10,32 @@
   --muted: #7f97a6;
   --accent: #4fd8c9;
   --heading: #f2b807;
+  --selection: #4fd8c947;
+  --glow: #4fd8c980;
+  --on-accent: #06201c;
+  --accent-hover: #6ee6d8;
+  --topbar: #0a0f14d9;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
   --sans: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f6f8f9;
+  --grid: #ebeff2;
+  --surface: #ffffff;
+  --surface-2: #eef2f4;
+  --border: #d5dee3;
+  --border-strong: #b6c4cd;
+  --text: #13202a;
+  --muted: #4f6573;
+  --accent: #0b756b;
+  --heading: #8a5d00;
+  --selection: #0b756b33;
+  --glow: #0b756b66;
+  --on-accent: #ffffff;
+  --accent-hover: #095f57;
+  --topbar: #f6f8f9d9;
 }
 
 * {
@@ -53,8 +77,8 @@ a:hover {
 }
 
 ::selection {
-  background: #4fd8c947;
-  color: #fff;
+  background: var(--selection);
+  color: var(--text);
 }
 
 .wrap {
@@ -84,7 +108,7 @@ a:hover {
   z-index: 30;
   height: 2px;
   background: var(--accent);
-  box-shadow: 0 0 8px #4fd8c999;
+  box-shadow: 0 0 8px var(--glow);
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -95,7 +119,7 @@ a:hover {
   top: 0;
   z-index: 20;
   border-bottom: 1px solid var(--border);
-  background: #0a0f14d9;
+  background: var(--topbar);
   backdrop-filter: blur(6px);
 }
 
@@ -119,6 +143,8 @@ a:hover {
 
 .topbar nav {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 1.25rem;
 }
 
@@ -134,12 +160,28 @@ a:hover {
 
 @keyframes pulse {
   0% {
-    box-shadow: 0 0 0 0 #4fd8c973;
+    box-shadow: 0 0 0 0 var(--glow);
   }
   70%,
   100% {
-    box-shadow: 0 0 0 0.5rem #4fd8c900;
+    box-shadow: 0 0 0 0.5rem transparent;
   }
+}
+
+.theme-toggle {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font: 0.875rem/1 var(--mono);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 main {
@@ -189,12 +231,12 @@ h1 {
   border: 1px solid var(--accent);
   border-radius: 4px;
   background: var(--accent);
-  color: #06201c;
+  color: var(--on-accent);
   font: 600 0.8125rem/1.6 var(--mono);
 }
 
 .button:hover {
-  background: #6ee6d8;
+  background: var(--accent-hover);
   text-decoration: none;
 }
 
