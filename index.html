@@ -29,7 +29,7 @@
     <meta name="msapplication-config" content="browserconfig.xml" />
     <meta name="msapplication-TileColor" content="#000000" />
     <meta name="msapplication-TileImage" content="/ms-icon-144x144.png" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#0a0f14" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://alarin.dev/" />
@@ -50,209 +50,201 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
-
-    <style>
-      :root {
-        --colorBackground: 255, 255, 255;
-        --colorText: 0, 0, 0;
-      }
-
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --colorBackground: 0, 0, 0;
-          --colorText: 255, 255, 255;
-        }
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html {
-        height: 100%;
-      }
-      body {
-        margin: 0;
-        min-height: 100%;
-        background-color: rgb(var(--colorBackground));
-        color: rgb(var(--colorText));
-        font-family: "Share Tech Mono", monospace;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 1rem;
-        padding-left: max(1rem, env(safe-area-inset-left));
-        padding-right: max(1rem, env(safe-area-inset-right));
-        padding-bottom: max(1rem, env(safe-area-inset-bottom));
-      }
-
-      a {
-        color: rgb(var(--colorText));
-        text-decoration: underline dotted rgb(var(--colorText)) 1px;
-      }
-      a:hover,
-      a:focus {
-        color: rgba(var(--colorText), 0.5);
-      }
-      a:focus-visible {
-        outline: 1px solid rgb(var(--colorText));
-      }
-
-      p {
-        margin: 1rem 0;
-      }
-
-      header h1 {
-        font-size: 2rem;
-        text-align: center;
-        margin: 1rem 0;
-      }
-      header p {
-        text-align: center;
-        text-transform: uppercase;
-      }
-
-      main {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-        max-width: 22rem;
-      }
-
-      .terminal {
-        margin: 2rem 0;
-        width: 100%;
-      }
-      .terminal__input_block {
-        display: flex;
-        align-items: baseline;
-      }
-      .terminal__input_decoration {
-        margin-right: 1rem;
-      }
-      .terminal__input_wrapper {
-        flex: 1;
-        min-width: 0;
-        position: relative;
-      }
-      .terminal__input,
-      .terminal__input_shadow {
-        font: inherit;
-        font-size: 1rem;
-        width: 100%;
-        min-width: 0;
-        background: transparent;
-        border: none;
-        border-bottom: 1px solid transparent;
-        padding: 0;
-      }
-      .terminal__input {
-        color: rgb(var(--colorText));
-        position: relative;
-        z-index: 10;
-      }
-      .terminal__input::placeholder {
-        color: rgb(var(--colorText));
-        opacity: 0.5;
-      }
-      .terminal__input:focus,
-      .terminal__input:hover {
-        outline: none;
-        border-bottom-color: rgb(var(--colorText));
-      }
-      .terminal__input_shadow {
-        position: absolute;
-        inset: 0;
-        color: rgb(var(--colorText));
-        border-bottom-color: rgb(var(--colorText));
-        opacity: 0.5;
-        pointer-events: none;
-        z-index: 1;
-      }
-      .terminal__input_wrapper.autocomplete {
-        animation: shake 200ms;
-      }
-
-      .terminal__res {
-        padding-left: 1.5rem;
-      }
-      .terminal__res ul {
-        padding-left: 1rem;
-        margin: 0;
-      }
-
-      footer {
-        font-size: 0.7rem;
-        margin: 1rem 0;
-      }
-
-      /* https://css-tricks.com/snippets/css/shake-css-keyframe-animation/ */
-      @keyframes shake {
-        10%,
-        90% {
-          transform: translate3d(-1px, 0, 0);
-        }
-        20%,
-        80% {
-          transform: translate3d(2px, 0, 0);
-        }
-        30%,
-        50%,
-        70% {
-          transform: translate3d(-4px, 0, 0);
-        }
-        40%,
-        60% {
-          transform: translate3d(4px, 0, 0);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .terminal__input_wrapper.autocomplete {
-          animation: none;
-        }
-      }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
-    <main>
-      <header>
-        <h1>Andrey Larin</h1>
-        <p>Platform engineer</p>
-        <p>Atlanta, US</p>
-      </header>
-      <section id="text-version">
-        <p>
-          20+ years building and running production infrastructure on Kubernetes, Terraform, AWS and GCP. Focused on observability, policy-as-code and secure
-          tooling for AI agents in regulated finance.
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="wrap topbar__inner">
+        <a class="site-name" href="#top"><span class="site-dot" aria-hidden="true"></span>alarin.dev — status: operational</a>
+        <nav aria-label="Main navigation">
+          <a href="#stack">stack</a>
+          <a href="#certs">certs</a>
+          <a href="#focus">focus</a>
+          <a href="#projects">projects</a>
+          <a href="#terminal">terminal</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section class="hero" aria-labelledby="name">
+        <p class="eyebrow">// platform · cloud · observability</p>
+        <h1 id="name">Andrey Larin</h1>
+        <p class="role">Platform engineer — AWS · GCP · Terraform · Kubernetes</p>
+        <p class="bio">
+          I’ve spent 20+ years building and running production infrastructure. Today I focus on observability,
+          policy-as-code and secure tooling for AI agents in regulated finance. Based in Atlanta, US.
         </p>
-        <p>Find me on <a href="https://github.com/lestex" rel="noopener">GitHub</a>.</p>
-      </section>
-      <section class="terminal">
-        <div class="terminal__input_block">
-          <span class="terminal__input_decoration" aria-hidden="true">&gt;</span>
-          <span id="terminal-input-wrapper" class="terminal__input_wrapper">
-            <input
-              id="terminal-input"
-              class="terminal__input"
-              aria-label="Terminal command"
-              placeholder="Type 'help' for the list of commands"
-              autocomplete="off"
-              autocapitalize="off"
-              spellcheck="false"
-            />
-            <input id="terminal-shadow" class="terminal__input_shadow" tabindex="-1" aria-hidden="true" readonly />
-          </span>
+        <div class="actions">
+          <a class="button" href="https://www.linkedin.com/in/lestex/" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://github.com/lestex" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
         </div>
-        <div id="terminal-res" class="terminal__res" aria-live="polite"></div>
+
+        <ul id="stack" class="chips" aria-label="Infrastructure stack">
+          <li>AWS</li>
+          <li>GCP</li>
+          <li>Kubernetes</li>
+          <li>Terraform</li>
+          <li>OpenTelemetry</li>
+          <li>Loki</li>
+          <li>Python</li>
+          <li>Go</li>
+        </ul>
+
+        <div class="window">
+          <div class="window__bar">
+            <span>~/andrey/career --stats</span>
+            <span class="window__lights" aria-hidden="true"><span></span><span></span><span></span></span>
+          </div>
+          <dl class="stats">
+            <div><dt>Years in infrastructure</dt><dd>20<span>+</span></dd></div>
+            <div><dt>Cloud platforms</dt><dd>2</dd></div>
+            <div><dt>Languages</dt><dd>Python · Go</dd></div>
+          </dl>
+          <p class="window__foot">$ uptime --infra → 20+ years<span class="cursor" aria-hidden="true">▌</span></p>
+        </div>
+      </section>
+
+      <section id="certs" class="section" aria-labelledby="certs-title">
+        <div class="section__head">
+          <h2 id="certs-title">Certifications</h2>
+          <span aria-hidden="true">$ ls ./certifications</span>
+        </div>
+        <div class="badges">
+          <a href="https://www.credly.com/badges/04b14b73-ec28-4012-abe3-3158bed4e1b0" rel="noopener">
+            <img src="badges/aws-solutions-architect-professional.png" width="340" height="340" alt="AWS Certified Solutions Architect – Professional" title="AWS Certified Solutions Architect – Professional" />
+          </a>
+          <a href="https://www.credly.com/badges/283f600d-133e-4c55-9ef9-86d6326ee5c4" rel="noopener">
+            <img src="badges/gcp-professional-cloud-architect.png" width="340" height="340" alt="Google Cloud Professional Cloud Architect" title="Google Cloud Professional Cloud Architect" />
+          </a>
+          <a href="https://www.credly.com/badges/8c10d0db-e72b-4576-a92c-1425aaa0dc04" rel="noopener">
+            <img src="badges/gcp-professional-cloud-devops-engineer.png" width="340" height="340" alt="Google Cloud Professional Cloud DevOps Engineer" title="Google Cloud Professional Cloud DevOps Engineer" />
+          </a>
+          <a href="https://www.credly.com/badges/cd464191-8a8f-4a0b-a256-8bf81fd4b74e" rel="noopener">
+            <img src="badges/gcp-professional-cloud-security-engineer.png" width="340" height="340" alt="Google Cloud Professional Cloud Security Engineer" title="Google Cloud Professional Cloud Security Engineer" />
+          </a>
+        </div>
+        <ul class="cert-list">
+          <li>AWS Certified Solutions Architect – Professional</li>
+          <li>Google Cloud Professional Cloud Architect</li>
+          <li>Google Cloud Professional Cloud DevOps Engineer</li>
+          <li>Google Cloud Professional Cloud Security Engineer</li>
+        </ul>
+      </section>
+
+      <section id="focus" class="section" aria-labelledby="focus-title">
+        <div class="section__head">
+          <h2 id="focus-title">Focus</h2>
+          <span aria-hidden="true">$ ls ./focus</span>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <h3>observability</h3>
+            <p>Telemetry and logs for production systems with OpenTelemetry and Loki.</p>
+          </article>
+          <article class="card">
+            <h3>policy-as-code</h3>
+            <p>Infrastructure rules for regulated finance, written and enforced as code.</p>
+          </article>
+          <article class="card">
+            <h3>ai-agent-tooling</h3>
+            <p>Secure, audited tooling for AI agents on payment platforms.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <div class="section__head">
+          <h2 id="projects-title">Projects</h2>
+          <span aria-hidden="true">$ gh repo list</span>
+        </div>
+        <div class="cards cards--projects">
+          <article class="card">
+            <h3>torrnado</h3>
+            <p>A terminal BitTorrent client with a vim-like TUI and a daemon that keeps running without it.</p>
+            <a href="https://github.com/lestex/torrnado" rel="noopener" aria-label="torrnado on GitHub">Go · github →</a>
+          </article>
+          <article class="card">
+            <h3>kona</h3>
+            <p>Kubernetes on Apple silicon: every node is its own Apple container VM. k3s or kubeadm, flannel or Cilium, HA control planes.</p>
+            <a href="https://github.com/lestex/kona" rel="noopener" aria-label="kona on GitHub">Go · github →</a>
+          </article>
+          <article class="card">
+            <h3>.dotfiles</h3>
+            <p>Set up a Mac with one script: Homebrew apps, terminals with tmux, Neovim, VS Code and zsh, all switching theme and font together.</p>
+            <a href="https://github.com/lestex/.dotfiles" rel="noopener" aria-label=".dotfiles on GitHub">Shell · github →</a>
+          </article>
+          <article class="card">
+            <h3>agenttray</h3>
+            <p>Agent usage limits in the macOS menu bar: live gauges, windows and reset countdowns.</p>
+            <a href="https://github.com/lestex/agenttray" rel="noopener" aria-label="agenttray on GitHub">Swift · github →</a>
+          </article>
+          <article class="card">
+            <h3>neoswitcher</h3>
+            <p>macOS menu bar utility that auto-corrects words typed in the wrong keyboard layout. Swift, no dependencies.</p>
+            <a href="https://github.com/lestex/neoswitcher" rel="noopener" aria-label="neoswitcher on GitHub">Swift · github →</a>
+          </article>
+          <article class="card">
+            <h3>pygithubactions</h3>
+            <p>GitHub Actions core library implemented in Python.</p>
+            <a href="https://github.com/lestex/pygithubactions" rel="noopener" aria-label="pygithubactions on GitHub">Python · github →</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="terminal" class="section" aria-labelledby="terminal-title">
+        <div class="section__head">
+          <h2 id="terminal-title">Terminal</h2>
+          <span aria-hidden="true">$ ./andrey.sh</span>
+        </div>
+        <div class="window terminal">
+          <div class="window__bar">
+            <span>~/andrey/terminal</span>
+            <span class="window__lights" aria-hidden="true"><span></span><span></span><span></span></span>
+          </div>
+          <div class="terminal__body">
+            <div class="terminal__input_block">
+            <span class="terminal__input_decoration" aria-hidden="true">❯</span>
+            <span id="terminal-input-wrapper" class="terminal__input_wrapper">
+              <input
+                id="terminal-input"
+                class="terminal__input"
+                aria-label="Terminal command"
+                placeholder="Type help to list commands"
+                autocomplete="off"
+                autocapitalize="off"
+                enterkeyhint="go"
+                spellcheck="false"
+              />
+              <input id="terminal-shadow" class="terminal__input_shadow" tabindex="-1" aria-hidden="true" readonly />
+            </span>
+          </div>
+          <div id="terminal-res" class="terminal__res" aria-live="polite"></div>
+          </div>
+        </div>
       </section>
     </main>
-    <footer>&copy; Andrey Larin</footer>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <span>&copy; Andrey Larin — built with no framework, just HTML/CSS.</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
     <script>
+      const scrollProgress = document.getElementById("scroll-progress");
+      const updateScrollProgress = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        scrollProgress.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      };
+      window.addEventListener("scroll", updateScrollProgress, { passive: true });
+      window.addEventListener("resize", updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
       const BIO =
         "Platform engineer with 20+ years in production infrastructure. Kubernetes and Terraform on AWS and GCP, OpenTelemetry/Loki observability, policy-as-code, and audited tooling for AI agents on payment platforms. Python and Go.";
 
